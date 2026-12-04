@@ -331,7 +331,7 @@ function sampleBase(){
   [it('bresaola',60,4),it('insal',100,4),it('pane',60,4),it('evo',10,4),it('arancia',150,4)]];
   return WD.map((_,i)=>[...col(i),...L[i],it('mela',150,2),...D[i],...spu(i)]);
 }
-const DEF=()=>({v:2,imp:null,alias:{},ts:0,sample:true,profile:{sex:'',age:'',w:'',h:'',pal:'1.55',ldlJ:'',tcJ:'',dJ:'',ldlN:'',tcN:'',dN:'',thr:115,margin:5,pFrom:'',pTo:''},base:sampleBase(),period:null,days:{},custom:[]});
+const DEF=()=>({v:2,imp:null,alias:{},ts:0,sample:true,profile:{sex:'',age:'',w:'',h:'',pal:'1.4',gymDays:'0,2,4',gymMin:'60',gymMet:'5',ldlJ:'',tcJ:'',dJ:'',ldlN:'',tcN:'',dN:'',thr:115,margin:5,pFrom:'',pTo:''},base:sampleBase(),period:null,days:{},custom:[]});
 let S=DEF();
 function merge(o){const d=DEF();if(!o||typeof o!=='object')return d;if((+o.v||1)<2){const mp=[0,2,4,3];const fx=a=>Array.isArray(a)&&a.forEach(x=>{if(x&&typeof x==='object')x.m=mp[x.m|0]??0});(o.base||[]).forEach(fx);(o.period||[]).forEach(fx);for(const k in o.days||{})fx(o.days[k].items);o.v=2}if(!o.alias||typeof o.alias!=='object')o.alias={};return {...d,...o,profile:{...d.profile,...(o.profile||{})},days:o.days||{},custom:Array.isArray(o.custom)?o.custom:[],base:Array.isArray(o.base)&&o.base.length===7?o.base:d.base}}
 const LS='colesterolo-sgarri-v1';
@@ -362,7 +362,11 @@ const avgN=list=>{const t={};K.forEach(k=>t[k]=list.reduce((s,n)=>s+n[k],0)/list
 
 // ---------- Modello
 let M={};
-function tdee(){const p=S.profile,a=num(p.age),w=num(p.w),h=num(p.h);if(!a||!w||!h||!p.sex)return null;return (10*w+6.25*h-5*a+(p.sex==='M'?5:-161))*(num(p.pal)||1.55)}
+const gymSet=()=>new Set(String(S.profile.gymDays||'').split(',').filter(x=>x!=='').map(Number));
+function gymKcal(){const p=S.profile,w=num(p.w);if(!w)return 0;return Math.max(0,(num(p.gymMet)||5)-1)*w*(num(p.gymMin)||0)/60}
+function tdeeBase(){const p=S.profile,a=num(p.age),w=num(p.w),h=num(p.h);if(!a||!w||!h||!p.sex)return null;return (10*w+6.25*h-5*a+(p.sex==='M'?5:-161))*(num(p.pal)||1.4)}
+function tdeeDay(wd){const b=tdeeBase();return b==null?null:b+(gymSet().has(wd)?gymKcal():0)}
+function tdee(){const b=tdeeBase();return b==null?null:b+gymKcal()*gymSet().size/7}
 function eff(n,w){const c=C[w],e=M.E0,q=900/e;return MG*(c.sfa*n.sfa*q+c.mufa*n.mufa*q+c.pufa*n.pufa*q+c.tfa*n.tfa*q+c.chol*n.chol/100+c.visc*n.visc)}
 function dayItems(ds){if(S.days[ds])return S.days[ds].items;const d=pd(ds),p=S.profile;if(S.period&&p.pFrom&&p.pTo&&ds>=p.pFrom&&ds<=p.pTo)return S.period[wdOf(d)];return S.base[wdOf(d)]}
 function kind(ds){if(S.days[ds])return 'mod';const p=S.profile;if(S.period&&p.pFrom&&p.pTo&&ds>=p.pFrom&&ds<=p.pTo)return 'per';return 'base'}
@@ -453,7 +457,7 @@ function ctxItems(ctx,write){
 
 function renderWeek(){
   const v=$('#v-settimana'),days=weekDays(),today=M.today;
-  const cards=days.map((ds,i)=>{const n=dayN(ds),c=dayCost(ds),k=kind(ds);return `<button class="day ${ds===sel?'sel':''}" data-sel="${ds}"><b>${WD[i].slice(0,3)} ${pd(ds).getDate()}${ds===today?' · oggi':''}</b><span class="tag ${k==='base'?'':'mod'}">${k==='mod'?(S.days[ds].note?esc(S.days[ds].note):'modificato'):k==='per'?'periodo sgarri':'dieta base'}</span><div class="small">${fmt(n.kcal)} kcal<br>saturi ${fmt(n.sfa,0)} g</div><div class="small cost ${c>0.05?'over':''}">${Math.abs(c)<.05?'nessun impatto':sg(c,1)+' mg/dL'}</div></button>`}).join('');
+  const cards=days.map((ds,i)=>{const n=dayN(ds),c=dayCost(ds),k=kind(ds);return `<button class="day ${ds===sel?'sel':''}" data-sel="${ds}"><b>${WD[i].slice(0,3)} ${pd(ds).getDate()}${ds===today?' · oggi':''}</b><span class="tag ${k==='base'?'':'mod'}">${k==='mod'?(S.days[ds].note?esc(S.days[ds].note):'modificato'):k==='per'?'periodo sgarri':'dieta base'}</span>${gymSet().has(i)?'<span class="tag">palestra</span>':''}<div class="small">${fmt(n.kcal)} kcal${tdeeDay(i)!=null?` <span class="mut">· bilancio ${sg(n.kcal-tdeeDay(i),0)}</span>`:''}<br>saturi ${fmt(n.sfa,0)} g</div><div class="small cost ${c>0.05?'over':''}">${Math.abs(c)<.05?'nessun impatto':sg(c,1)+' mg/dL'}</div></button>`}).join('');
   const s=S.days[sel],k=kind(sel),n=dayN(sel),c=dayCost(sel);
   v.innerHTML=`<div class="row" style="justify-content:space-between;margin-bottom:12px"><h2 style="margin:0">Settimana dal ${dLab(wk)} al ${dLab(addD(wk,6))}</h2>
    <div class="row"><button data-wk="-1" aria-label="Settimana precedente">‹ Precedente</button><button data-wk="0">Oggi</button><button data-wk="1" aria-label="Settimana successiva">Successiva ›</button></div></div>
@@ -481,7 +485,7 @@ function weekTable(days){
   <tr><td>Saturi</td><td class="n">${fmt(w.sfa,1)} g · ${pc(w.sfa)}</td><td class="n">${fmt(b.sfa,1)} g · ${pc(b.sfa)}</td></tr>
   ${r('Monoinsaturi',w.mufa,b.mufa,1,' g')}${r('Polinsaturi',w.pufa,b.pufa,1,' g')}${r('Trans',w.tfa,b.tfa,1,' g')}
   ${r('Colesterolo',w.chol,b.chol,0,' mg')}${r('Fibra',w.fib,b.fib,0,' g')}${r('Fibra viscosa',w.visc,b.visc,1,' g')}${r('Zuccheri',w.sug,b.sug,0,' g')}
-  </tbody></table>${M.tdee?`<p class="small mut">Fabbisogno stimato ${fmt(M.tdee)} kcal/giorno: questa settimana sei ${w.kcal>M.tdee?'sopra':'sotto'} di ${fmt(Math.abs(w.kcal-M.tdee))} kcal al giorno.</p>`:''}`;
+  </tbody></table>${M.tdee?`<p class="small mut">Fabbisogno medio stimato ${fmt(M.tdee)} kcal/giorno, palestra compresa (${fmt(tdeeBase())} nei giorni di riposo, ${fmt(tdeeBase()+gymKcal())} nei giorni di allenamento): questa settimana sei ${w.kcal>M.tdee?'sopra':'sotto'} di ${fmt(Math.abs(w.kcal-M.tdee))} kcal al giorno.</p>`:''}`;
 }
 function drawChart(){
   const box=$('#fig');if(!box)return;const s=box.querySelector('svg');
@@ -548,8 +552,12 @@ function renderProfile(){
   <h3>Dati fisici</h3><div class="grid">
    <div><label for="p-sex">Sesso</label><select id="p-sex" data-p="sex"><option value="">–</option><option value="M" ${p.sex==='M'?'selected':''}>Uomo</option><option value="F" ${p.sex==='F'?'selected':''}>Donna</option></select></div>
    ${f('age','Età (anni)')}${f('w','Peso (kg)')}${f('h','Altezza (cm)')}
-   <div><label for="p-pal">Attività</label><select id="p-pal" data-p="pal">${[['1.4','Sedentaria'],['1.55','Moderata'],['1.75','Attiva'],['1.9','Molto attiva']].map(([a,b])=>`<option value="${a}" ${p.pal===a?'selected':''}>${b}</option>`).join('')}</select></div></div>
-  <p class="small mut" style="margin-top:8px">${M.tdee?`Fabbisogno stimato ${fmt(M.tdee)} kcal/giorno (Mifflin-St Jeor)${bmi?` · IMC ${fmt(bmi,1)}`:''}. Per chi è in sovrappeso, ogni kg perso abbassa l'LDL di circa 0,8 mg/dL in media.`:'Inserisci sesso, età, peso e altezza per il fabbisogno calorico.'}</p>
+   <div><label for="p-pal">Attività quotidiana, esclusa la palestra</label><select id="p-pal" data-p="pal">${[['1.4','Sedentaria'],['1.55','Moderata'],['1.75','Attiva']].map(([a,b])=>`<option value="${a}" ${p.pal===a?'selected':''}>${b}</option>`).join('')}</select></div></div>
+  <h3 style="margin-top:20px">Palestra</h3>
+  <div class="chips" role="group" aria-label="Giorni di allenamento">${WD.map((d,i)=>`<label class="btnlike" style="gap:8px;font-weight:500"><input type="checkbox" data-gym="${i}" ${gymSet().has(i)?'checked':''} style="width:auto;min-height:0">${d}</label>`).join('')}</div>
+  <div class="grid">${f('gymMin','Durata (minuti)')}<div><label for="p-gymMet">Tipo di allenamento</label><select id="p-gymMet" data-p="gymMet">${[['3.5','Pesi moderati'],['5','Pesi + cardio'],['6','Pesi intensi'],['7','Cardio']].map(([a,b])=>`<option value="${a}" ${String(p.gymMet)===a?'selected':''}>${b}</option>`).join('')}</select></div></div>
+  <p class="small mut" style="margin-top:8px">${M.tdee?`Fabbisogno stimato: ${fmt(tdeeBase())} kcal nei giorni di riposo, ${fmt(tdeeBase()+gymKcal())} nei giorni di palestra (circa ${fmt(gymKcal())} kcal ad allenamento), in media ${fmt(M.tdee)} kcal al giorno. Metabolismo basale con Mifflin-St Jeor, allenamento con i valori MET del Compendium of Physical Activities${bmi?` · IMC ${fmt(bmi,1)}`:''}.`:'Inserisci sesso, età, peso e altezza per il fabbisogno calorico.'}</p>
+  <p class="small mut">La palestra conta nel bilancio calorico, non nella formula dell'LDL: l'allenamento regolare abbassa l'LDL di pochi mg/dL e agisce soprattutto su HDL e trigliceridi. Se ti allenavi già a giugno, il suo effetto è già compreso nell'esame di riferimento. Per chi è in sovrappeso, ogni kg perso abbassa l'LDL di circa 0,8 mg/dL in media.</p>
   <h3 style="margin-top:20px">Esami (mg/dL)</h3><div class="grid">
    ${f('dJ','Data esame di giugno','date')}${f('ldlJ','LDL a giugno','text','es. 105')}${f('tcJ','Colesterolo totale a giugno','text','es. 185')}
    ${f('dN','Data esame recente','date')}${f('ldlN','LDL recente','text','es. 128')}${f('tcN','Colesterolo totale recente','text','es. 212')}</div>
@@ -660,6 +668,7 @@ document.addEventListener('change',e=>{
   if(d.osel!=null){const a=ctxItems(d.ctx,true),x=a[+d.osel];if(x){x.sel=+t.value;save()}return}
   if(d.g!=null){const a=ctxItems(d.ctx,true),g=num(t.value);if(g!=null&&a[+d.g]){a[+d.g].g=g;save()}return}
   if(d.alias!=null){const v=t.value.trim().toLowerCase(),all=[...Object.values(FOODS),...S.custom],f=all.find(x=>x.n.toLowerCase()===v);S.alias[normN(d.alias)]=f?f.id:null;buildBase();save();return}
+  if(d.gym!=null){const g=gymSet();t.checked?g.add(+d.gym):g.delete(+d.gym);S.profile.gymDays=[...g].sort().join(',');save();return}
   if(d.p){S.profile[d.p]=t.value.trim();save();return}
   if(t.id==='tplSel'){bTpl=t.value;render();return}
   if(t.id==='note'){if(!S.days[sel])S.days[sel]={items:JSON.parse(JSON.stringify(dayItems(sel))),note:''};S.days[sel].note=t.value.trim().slice(0,40);save()}
