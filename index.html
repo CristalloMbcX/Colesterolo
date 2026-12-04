@@ -331,7 +331,7 @@ function sampleBase(){
   [it('bresaola',60,4),it('insal',100,4),it('pane',60,4),it('evo',10,4),it('arancia',150,4)]];
   return WD.map((_,i)=>[...col(i),...L[i],it('mela',150,2),...D[i],...spu(i)]);
 }
-const DEF=()=>({v:2,imp:null,alias:{},ts:0,sample:true,profile:{sex:'',age:'',w:'',h:'',pal:'1.4',gymDays:'0,2,4',gymMin:'60',gymMet:'5',ldlJ:'',tcJ:'',dJ:'',ldlN:'',tcN:'',dN:'',thr:115,margin:5,pFrom:'',pTo:''},base:sampleBase(),period:null,days:{},custom:[]});
+const DEF=()=>({v:2,imp:null,alias:{},ts:0,sample:true,profile:{sex:'',age:'',w:'',h:'',pal:'1.4',gymDays:'0,2,4',gymMin:'120',gymMet:'5',ldlJ:'',tcJ:'',dJ:'',ldlN:'',tcN:'',dN:'',thr:115,margin:5,pFrom:'',pTo:''},base:sampleBase(),period:null,days:{},custom:[]});
 let S=DEF();
 function merge(o){const d=DEF();if(!o||typeof o!=='object')return d;if((+o.v||1)<2){const mp=[0,2,4,3];const fx=a=>Array.isArray(a)&&a.forEach(x=>{if(x&&typeof x==='object')x.m=mp[x.m|0]??0});(o.base||[]).forEach(fx);(o.period||[]).forEach(fx);for(const k in o.days||{})fx(o.days[k].items);o.v=2}if(!o.alias||typeof o.alias!=='object')o.alias={};return {...d,...o,profile:{...d.profile,...(o.profile||{})},days:o.days||{},custom:Array.isArray(o.custom)?o.custom:[],base:Array.isArray(o.base)&&o.base.length===7?o.base:d.base}}
 const LS='colesterolo-sgarri-v1';
