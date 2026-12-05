@@ -109,21 +109,32 @@ footer{border-top:1px solid var(--line)}
   <section id="v-metodo" class="hide">
     <h2>Come calcola</h2>
     <p>Per ogni giorno l'app somma i nutrienti degli alimenti (per 100 g, dalle tabelle citate sotto) e stima l'effetto sul colesterolo con le equazioni di regressione dei grandi studi controllati, dove ogni nutriente sostituisce la stessa energia da carboidrati:</p>
-    <table><thead><tr><th>Nutriente</th><th class="n">LDL (mmol/L)</th><th class="n">Totale (mmol/L)</th><th>Fonte</th></tr></thead><tbody>
+    <table class="stack"><thead><tr><th>Nutriente</th><th class="n">LDL (mmol/L)</th><th class="n">Totale (mmol/L)</th><th>Fonte</th></tr></thead><tbody>
       <tr><td>Grassi saturi, per 1% dell'energia</td><td class="n">+0,036</td><td class="n">+0,045</td><td>Mensink, OMS 2016</td></tr>
       <tr><td>Monoinsaturi (cis), per 1% energia</td><td class="n">−0,009</td><td class="n">−0,004</td><td>Mensink, OMS 2016</td></tr>
       <tr><td>Polinsaturi (cis), per 1% energia</td><td class="n">−0,022</td><td class="n">−0,022</td><td>Mensink, OMS 2016</td></tr>
       <tr><td>Grassi trans, per 1% energia</td><td class="n">+0,040</td><td class="n">+0,031</td><td>Mensink et al. 2003</td></tr>
       <tr><td>Colesterolo alimentare, per 100 mg/giorno</td><td class="n">+0,049</td><td class="n">+0,056</td><td>Vincent 2019; Weggemans 2001</td></tr>
       <tr><td>Fibra viscosa (beta-glucani, psillio, pectine), per g/giorno</td><td class="n">−0,057</td><td class="n">−0,045</td><td>Brown 1999</td></tr>
+      <tr><td>Zuccheri liberi (dolci, bibite, miele), per 1% energia</td><td class="n">+0,008</td><td class="n">+0,011</td><td>Te Morenga 2014; Stanhope 2015</td></tr>
+      <tr><td>Cafestolo del caffè, per mg/giorno (espresso ≈ 1 mg a tazzina)</td><td class="n">+0,010</td><td class="n">+0,010</td><td>Urgert e Katan 1997; Gross 1997</td></tr>
+      <tr><td>Steroli o stanoli vegetali aggiunti</td><td class="n" colspan="2">−6% (1 g) … −12% (3 g)</td><td>Ras 2014</td></tr>
     </tbody></table>
-    <p class="small mut">1 mmol/L = 38,67 mg/dL. Lo zucchero non compare nelle equazioni perché i carboidrati sono il riferimento: nei dolci il danno viene quasi tutto da burro, panna, uova e mascarpone, cioè grassi saturi e colesterolo. Lo zucchero pesa invece sui trigliceridi e sul peso.</p>
+    <p class="small mut">1 mmol/L = 38,67 mg/dL. Gli zuccheri contano poco rispetto ai grassi: 50 g di zucchero in più al giorno alzano l'LDL di circa 2–3 mg/dL, mentre nei dolci il grosso dell'effetto viene da burro, panna, uova e mascarpone. Lo zucchero di frutta, verdura, legumi e latte non è contato come zucchero libero.</p>
+    <h3>Non tutti i grassi saturi sono uguali</h3>
+    <p>A parità di grassi saturi, il formaggio stagionato alza l'LDL meno del burro: in 5 studi controllati circa 145 g di formaggio al giorno davano 0,22 mmol/L (8,5 mg/dL) in meno del burro con lo stesso grasso. Il cioccolato e il cacao contengono soprattutto acido stearico, che non alza l'LDL. L'app quindi pesa i saturi di parmigiano e grana al 60%, mozzarella e stracchino all'80%, cioccolato fondente e cacao al 45%, cioccolato al latte al 65%. Gli alimenti che crei tu contano al 100%.</p>
     <h3>Dalla dieta al tuo LDL</h3>
-    <p>Il colesterolo risponde alla dieta media delle ultime settimane: l'effetto si stabilizza in circa 3–4 settimane. L'app quindi fa la media delle ultime 4 settimane (giorni modificati, altrimenti dieta base) e la confronta con la dieta base: <b>LDL stimato = LDL di riferimento + k × differenza</b>.</p>
-    <p>L'LDL di riferimento è quello misurato quando seguivi la dieta base (giugno). Il fattore personale <b>k</b> vale 1 per una persona media; se inserisci anche l'esame recente e descrivi cosa mangiavi nel periodo degli sgarri, l'app lo ricava dai tuoi numeri (alcune persone rispondono il doppio della media, altre la metà).</p>
-    <p>Il margine per gli sgarri è: soglia − margine di sicurezza − LDL di riferimento. Ogni sgarro consuma margine in base a quanto alza la media settimanale.</p>
+    <p>L'LDL risponde a un cambio di dieta in pochi giorni e si stabilizza in circa 2 settimane: in uno studio controllato il 59% dell'effetto si vedeva già al quinto giorno e il massimo al dodicesimo. Quando si smette, il ritorno è un po' più lento. L'app usa una risposta del primo ordine con costante di tempo di 7 giorni: ogni giorno passato pesa meno di quello dopo, e un cambiamento si vede al 63% dopo 1 settimana e al 95% dopo 3. Uno sgarro di ieri quindi pesa di più di uno di un mese fa.</p>
+    <p><b>LDL stimato = livello con la dieta base + k × differenza di dieta + stagione + peso</b>.</p>
+    <p><b>Stagione</b>: l'LDL è un po' più alto in inverno, in media di 1–4 mg/dL rispetto alla media annua (picco tra novembre e gennaio). Tra un esame di giugno e uno di dicembre la stagione da sola spiega qualche mg/dL.</p>
+    <p><b>Peso</b>: ogni kg in più o in meno sposta l'LDL di circa 0,8 mg/dL. Se inserisci il peso di giugno, l'app tiene conto di quanto è cambiato.</p>
+    <h3>Il tuo fattore personale k</h3>
+    <p>Le persone rispondono alla dieta in modo diverso, ma due esami sono una misura rumorosa: lo stesso LDL ripetuto varia di circa ±8% (variabilità biologica e di laboratorio), cioè circa ±9 mg/dL a 110. Per questo l'app non prende k alla lettera dalla differenza tra i due esami: parte dalla risposta media (k = 1, incertezza ±0,5) e la sposta verso i tuoi dati in proporzione a quanto sono informativi. Più la dieta del periodo sgarri si discostava dalla base, più i tuoi esami pesano. Allo stesso modo il livello con la dieta base unisce l'esame di giugno e quello recente.</p>
+    <p>Il margine per gli sgarri è: soglia − margine di sicurezza − livello con la dieta base (corretto per stagione e peso). Ogni sgarro consuma margine in base a quanto alza la media settimanale.</p>
     <h3>Incertezza</h3>
-    <p>L'intervallo mostrato va dal 50% al 150% dell'effetto stimato (dal 70% al 130% dopo la calibrazione sui tuoi esami). In più, lo stesso LDL misurato due volte varia di circa ±8% per variabilità biologica e di laboratorio: due esami a poche settimane di distanza possono differire di 10 mg/dL senza cambiare nulla.</p>
+    <p>L'intervallo mostrato è all'80% e tiene conto di due cose: quanto è incerto il tuo k e quanto è incerto il livello di base. Con più esami e un periodo sgarri ben descritto si stringe.</p>
+    <h3>Cosa non entra nel calcolo</h3>
+    <p class="small">L'allenamento regolare abbassa l'LDL di poco e agisce soprattutto su HDL e trigliceridi; se ti allenavi già a giugno, è già nell'esame. Alcol, tiroide, farmaci e genetica possono spostare l'LDL più della dieta. Se il referto calcola l'LDL con la formula di Friedewald, con trigliceridi alti o LDL basso il valore può essere un po' sottostimato: confronta esami fatti con lo stesso metodo e, se possibile, nello stesso laboratorio e a digiuno.</p>
     <h3>Fonti dei dati alimentari</h3>
     <ul>
       <li><b>CREA</b>: <a href="https://www.alimentinutrizione.it/tabelle-nutrizionali/ricerca-per-alimento">Tabelle di composizione degli alimenti, CREA Alimenti e Nutrizione</a></li>
@@ -140,6 +151,18 @@ footer{border-top:1px solid var(--line)}
       <li>Vincent MJ et al. <a href="https://pubmed.ncbi.nlm.nih.gov/30596814/">Meta-regression analysis of the effects of dietary cholesterol intake on LDL and HDL cholesterol</a>. Am J Clin Nutr 2019.</li>
       <li>Weggemans RM et al. <a href="https://pubmed.ncbi.nlm.nih.gov/11333841/">Dietary cholesterol from eggs increases the ratio of total cholesterol to HDL cholesterol</a>. Am J Clin Nutr 2001.</li>
       <li>Brown L et al. <a href="https://pubmed.ncbi.nlm.nih.gov/9925120/">Cholesterol-lowering effects of dietary fiber: a meta-analysis</a>. Am J Clin Nutr 1999.</li>
+      <li>Te Morenga LA et al. <a href="https://pubmed.ncbi.nlm.nih.gov/24808490/">Dietary sugars and cardiometabolic risk: systematic review and meta-analyses of randomized controlled trials</a>. Am J Clin Nutr 2014.</li>
+      <li>Stanhope KL et al. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4441807/">A dose-response study of consuming high-fructose corn syrup-sweetened beverages on lipid/lipoprotein risk factors</a>. Am J Clin Nutr 2015.</li>
+      <li>de Goede J et al. <a href="https://pubmed.ncbi.nlm.nih.gov/26011901/">Effect of cheese consumption on blood lipids: a systematic review and meta-analysis of randomized controlled trials</a>. Nutr Rev 2015.</li>
+      <li>Ras RT et al. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4071994/">LDL-cholesterol-lowering effect of plant sterols and stanols across different dose ranges</a>. Br J Nutr 2014.</li>
+      <li>Urgert R, Katan MB. <a href="https://pubmed.ncbi.nlm.nih.gov/9240930/">The cholesterol-raising factor from coffee beans</a>. Annu Rev Nutr 1997.</li>
+      <li>Gross G et al. <a href="https://pubmed.ncbi.nlm.nih.gov/9225012/">Analysis of the content of the diterpenes cafestol and kahweol in coffee brews</a>. Food Chem Toxicol 1997.</li>
+      <li>Hodson L et al. <a href="https://ora.ox.ac.uk/objects/uuid:f104794e-9699-413a-bf08-d0b742d1e6e5">Maximal response to a plasma cholesterol-lowering diet is achieved within two weeks</a>. Nutr Metab Cardiovasc Dis 2002.</li>
+      <li>Hallikainen M et al. <a href="https://link.springer.com/doi/10.1186/1471-2261-2-14">Short-term LDL cholesterol-lowering efficacy of plant stanol esters</a>. BMC Cardiovasc Disord 2002.</li>
+      <li>Ockene IS et al. <a href="https://jamanetwork.com/journals/jamainternalmedicine/fullarticle/216973">Seasonal variation in serum cholesterol levels</a>. Arch Intern Med 2004.</li>
+      <li>Dattilo AM, Kris-Etherton PM. <a href="https://pubmed.ncbi.nlm.nih.gov/1386186/">Effects of weight reduction on blood lipids and lipoproteins: a meta-analysis</a>. Am J Clin Nutr 1992.</li>
+      <li>Katan MB et al. <a href="https://pubmed.ncbi.nlm.nih.gov/3328488/">Hypo- and hyperresponders: individual differences in the response of serum cholesterol concentration to changes in diet</a>. Adv Lipid Res 1987.</li>
+      <li>Ricós C et al. Database di variabilità biologica (LDL: variabilità intra-individuale 7,8%), <a href="https://www.westgard.com/clia-a-quality/quality-requirements/biodatabase1.html">Westgard/EFLM</a>.</li>
       <li>Mach F et al. <a href="https://academic.oup.com/eurheartj/article/41/1/111/5556353">2019 ESC/EAS Guidelines for the management of dyslipidaemias</a>. Eur Heart J 2020.</li>
       <li>Mifflin MD et al. Equazione del metabolismo basale, Am J Clin Nutr 1990.</li>
     </ul>
@@ -304,9 +327,22 @@ const K=['kcal','fat','sfa','mufa','pufa','tfa','chol','fib','visc','sug'];
 const SRC={C:'CREA',U:'USDA',E:'Etichetta',R:'Ricetta',L:'Tua etichetta',S:'Stima'};
 const FOODS={};
 for(const a of RAW){const f={id:a[0],n:a[1],cat:a[2],por:a[13],src:a[14]};K.forEach((k,i)=>f[k]=a[3+i]);FOODS[f.id]=f}
+// Alimenti arricchiti con steroli vegetali (ster = g per 100 g)
+for(const a of [['sterYog','Yogurt da bere con steroli vegetali (flacone ≈ 100 g)','Latticini',40,1.5,.3,.4,.7,0,2,0,0,5.5,100,'S',1.6],['sterMarg','Margarina con steroli vegetali','Grassi',320,35,8,9,17,.1,0,0,0,0,10,'S',7.5]]){const f={id:a[0],n:a[1],cat:a[2],por:a[13],src:a[14],ster:a[15]};K.forEach((k,i)=>f[k]=a[3+i]);FOODS[f.id]=f}
 const MEALS=['Colazione','Spuntino','Pranzo','Merenda','Cena'];
 const WD=['Lunedì','Martedì','Mercoledì','Giovedì','Venerdì','Sabato','Domenica'];
-const C={ldl:{sfa:.036,mufa:-.009,pufa:-.022,tfa:.040,chol:.0492,visc:-.057},tc:{sfa:.045,mufa:-.004,pufa:-.022,tfa:.031,chol:.056,visc:-.045}};
+// Coefficienti in mmol/L: grassi e zuccheri liberi per 1% dell'energia (al posto dei carboidrati), colesterolo per 100 mg, fibra viscosa per g, cafestolo per mg.
+const C={ldl:{sfa:.036,mufa:-.009,pufa:-.022,tfa:.040,chol:.0492,visc:-.057,fsug:.008,caf:.0104},tc:{sfa:.045,mufa:-.004,pufa:-.022,tfa:.031,chol:.056,visc:-.045,fsug:.011,caf:.0104}};
+// Nutrienti derivati: saturi pesati per matrice/profilo (sfaE), zuccheri liberi (fsug), cafestolo mg (caf), steroli/stanoli vegetali g (ster)
+const KX=['sfaE','fsug','caf','ster'];
+// Peso dei saturi rispetto alla media: formaggi stagionati (de Goede 2015), cioccolato e cacao ricchi di acido stearico neutro (Mensink 2016)
+const SFA_W={parm:.6,grana:.6,mozz:.8,bufala:.8,stracch:.8,fondente:.45,cacao:.45,ciocLat:.65};
+const CAF={caffe:3.3}; // mg di cafestolo per 100 g: espresso ≈ 1 mg a tazzina (Gross 1997)
+const NOFREE=new Set(['Frutta','Verdura','Legumi','Latticini']); // zuccheri naturalmente presenti (frutta, lattosio)
+const TAU=7,WIN=56; // costante di tempo della risposta (giorni) e finestra considerata
+const STER_MAX=.13,STER_K=1.5; // steroli: effetto massimo 13% dell'LDL, dose di saturazione 1,5 g (adattato a Ras 2014)
+const SEAS={M:[1.4,322],F:[3.7,352],'':[2.5,337]}; // ampiezza LDL mg/dL e giorno di picco (Ockene 2004)
+const CV_LAB=.084,TAU_K=.5,DIET_ERR=.25,KG_LDL=.02; // variabilità esame, incertezza a priori su k, errore nel ricordo della dieta, mmol/L per kg
 const MG=38.67;
 const PRESETS=[['pizza',350],['tiramisu',120],['gelatoC',150],['cornetto',60],['panett',80],['carbon',250],['cheeseb',120],['fries',120],['fritto',250],['ciocLat',25],['bigne',75],['vino',150],['birra',400]];
 
@@ -331,7 +367,7 @@ function sampleBase(){
   [it('bresaola',60,4),it('insal',100,4),it('pane',60,4),it('evo',10,4),it('arancia',150,4)]];
   return WD.map((_,i)=>[...col(i),...L[i],it('mela',150,2),...D[i],...spu(i)]);
 }
-const DEF=()=>({v:2,imp:null,alias:{},ts:0,sample:true,profile:{sex:'',age:'',w:'',h:'',pal:'1.4',gymDays:'0,2,4',gymMin:'120',gymMet:'5',ldlJ:'',tcJ:'',dJ:'',ldlN:'',tcN:'',dN:'',thr:115,margin:5,pFrom:'',pTo:''},base:sampleBase(),period:null,days:{},custom:[]});
+const DEF=()=>({v:2,imp:null,alias:{},ts:0,sample:true,profile:{sex:'',age:'',w:'',h:'',pal:'1.4',gymDays:'0,2,4',gymMin:'120',gymMet:'5',ldlJ:'',tcJ:'',dJ:'',wJ:'',ldlN:'',tcN:'',dN:'',thr:115,margin:5,pFrom:'',pTo:''},base:sampleBase(),period:null,days:{},custom:[]});
 let S=DEF();
 function merge(o){const d=DEF();if(!o||typeof o!=='object')return d;if((+o.v||1)<2){const mp=[0,2,4,3];const fx=a=>Array.isArray(a)&&a.forEach(x=>{if(x&&typeof x==='object')x.m=mp[x.m|0]??0});(o.base||[]).forEach(fx);(o.period||[]).forEach(fx);for(const k in o.days||{})fx(o.days[k].items);o.v=2}if(!o.alias||typeof o.alias!=='object')o.alias={};return {...d,...o,profile:{...d.profile,...(o.profile||{})},days:o.days||{},custom:Array.isArray(o.custom)?o.custom:[],base:Array.isArray(o.base)&&o.base.length===7?o.base:d.base}}
 const LS='colesterolo-sgarri-v1';
@@ -356,9 +392,10 @@ const sg=(x,dg=1)=>(x>0?'+':x<0?'−':'±')+fmt(Math.abs(x),dg);
 const dLab=d=>d.toLocaleDateString('it-IT',{day:'numeric',month:'short'});
 const num=v=>{const x=parseFloat(String(v).replace(',','.'));return Number.isFinite(x)?x:null};
 function food(id){return FOODS[id]||S.custom.find(f=>f.id===id)}
-function nut(items){const t={};K.forEach(k=>t[k]=0);const add=(o,w)=>{const f=o&&food(o.f);if(!f)return;const r=(+o.g||0)/100*w;K.forEach(k=>t[k]+=(+f[k]||0)*r)};
+function nut(items){const t={};K.forEach(k=>t[k]=0);KX.forEach(k=>t[k]=0);const add=(o,w)=>{const f=o&&food(o.f);if(!f)return;const r=(+o.g||0)/100*w;K.forEach(k=>t[k]+=(+f[k]||0)*r);
+  t.sfaE+=(+f.sfa||0)*(SFA_W[f.id]??1)*r;t.fsug+=NOFREE.has(f.cat)?0:(+f.sug||0)*r;t.caf+=(CAF[f.id]??(+f.caf||0))*r;t.ster+=(+f.ster||0)*r};
   for(const x of items||[]){if(Array.isArray(x.opts)){const ok=x.opts.filter(o=>food(o.f));if(x.sel>=0&&x.opts[x.sel])add(x.opts[x.sel],1);else ok.forEach(o=>add(o,1/ok.length))}else add(x,1)}return t}
-const avgN=list=>{const t={};K.forEach(k=>t[k]=list.reduce((s,n)=>s+n[k],0)/list.length);return t};
+const avgN=list=>{const t={};[...K,...KX].forEach(k=>t[k]=list.reduce((s,n)=>s+(n[k]||0),0)/list.length);return t};
 
 // ---------- Modello
 let M={};
@@ -367,27 +404,47 @@ function gymKcal(){const p=S.profile,w=num(p.w);if(!w)return 0;return Math.max(0
 function tdeeBase(){const p=S.profile,a=num(p.age),w=num(p.w),h=num(p.h);if(!a||!w||!h||!p.sex)return null;return (10*w+6.25*h-5*a+(p.sex==='M'?5:-161))*(num(p.pal)||1.4)}
 function tdeeDay(wd){const b=tdeeBase();return b==null?null:b+(gymSet().has(wd)?gymKcal():0)}
 function tdee(){const b=tdeeBase();return b==null?null:b+gymKcal()*gymSet().size/7}
-function eff(n,w){const c=C[w],e=M.E0,q=900/e;return MG*(c.sfa*n.sfa*q+c.mufa*n.mufa*q+c.pufa*n.pufa*q+c.tfa*n.tfa*q+c.chol*n.chol/100+c.visc*n.visc)}
+function eff(n,w){const c=C[w],e=M.E0,q=900/e;
+  return MG*(c.sfa*(n.sfaE??n.sfa)*q+c.mufa*n.mufa*q+c.pufa*n.pufa*q+c.tfa*n.tfa*q+c.chol*n.chol/100+c.visc*n.visc+c.fsug*(n.fsug||0)*400/e+c.caf*(n.caf||0))
+    -(M.L0||120)*STER_MAX*(1-Math.exp(-(n.ster||0)/STER_K))}
 function dayItems(ds){if(S.days[ds])return S.days[ds].items;const d=pd(ds),p=S.profile;if(S.period&&p.pFrom&&p.pTo&&ds>=p.pFrom&&ds<=p.pTo)return S.period[wdOf(d)];return S.base[wdOf(d)]}
 function kind(ds){if(S.days[ds])return 'mod';const p=S.profile;if(S.period&&p.pFrom&&p.pTo&&ds>=p.pFrom&&ds<=p.pTo)return 'per';return 'base'}
 const cache={};
 function dayN(ds){return cache[ds]||(cache[ds]=nut(dayItems(ds)))}
-function winDelta(ds,w){const d=pd(ds);let s=0;for(let i=0;i<28;i++)s+=eff(dayN(ymd(addD(d,-i))),w);return s/28-M.baseEff[w]}
+// Risposta del primo ordine: ogni giorno pesa exp(-i/TAU). In 1 settimana si vede il 63% di un cambiamento, in 3 settimane il 95%.
+const WTS=[...Array(WIN)].map((_,i)=>Math.exp(-i/TAU)),WSUM=WTS.reduce((a,b)=>a+b,0);
+function winDelta(ds,w){const d=pd(ds);let s=0;for(let i=0;i<WIN;i++)s+=WTS[i]*eff(dayN(ymd(addD(d,-i))),w);return s/WSUM-M.baseEff[w]}
+// Stagionalità: l'LDL è un po' più alto in inverno
+function season(ds){if(!ds)return 0;const [a,pk]=SEAS[S.profile.sex||'']||SEAS[''],d=pd(ds),doy=(d-new Date(d.getFullYear(),0,1))/864e5;return a*Math.cos(2*Math.PI*(doy-pk)/365.25)}
+// Correzioni non dietetiche rispetto alle condizioni dell'esame di riferimento: stagione e peso
+function adj(ds){return season(ds)-season(M.refD)+M.wE}
 function calc(){
   for(const k in cache)delete cache[k];
+  const p=S.profile,lJ=num(p.ldlJ),lN=num(p.ldlN),tJ=num(p.tcJ),tN=num(p.tcN);
+  M.L0=lJ||lN||120;
   const bn=S.base.map(nut);M.baseDays=bn;M.baseAvg=avgN(bn);M.tdee=tdee();
   M.E0=M.baseAvg.kcal>=1000?M.baseAvg.kcal:(M.tdee||2000);
-  M.baseEff={ldl:eff(M.baseAvg,'ldl'),tc:eff(M.baseAvg,'tc')};
-  const p=S.profile,lJ=num(p.ldlJ),lN=num(p.ldlN),tJ=num(p.tcJ),tN=num(p.tcN);
-  M.k=1;M.cal=false;M.rawN=null;
-  if(lN&&p.dN){M.rawN=winDelta(p.dN,'ldl');if(lJ&&Math.abs(M.rawN)>=3){M.k=Math.min(3,Math.max(.3,(lN-lJ)/M.rawN));M.cal=true}}
-  M.ref=lJ?lJ:(lN&&p.dN?lN-M.k*M.rawN:null);
+  const mE=w=>bn.reduce((a,n)=>a+eff(n,w),0)/bn.length;M.baseEff={ldl:mE('ldl'),tc:mE('tc')};
+  // Peso: circa 0,02 mmol/L di LDL per kg (Dattilo 1992). Il peso attuale vale anche per l'esame recente.
+  const wN=num(p.w),wJ=num(p.wJ);M.dw=lJ&&wN&&wJ?wN-wJ:0;M.wE=KG_LDL*MG*M.dw;
+  M.refD=lJ?p.dJ:(lN?p.dN:'');
+  M.k=1;M.sdK=TAU_K;M.cal=false;M.rawN=null;M.wData=0;M.sdB=lJ?CV_LAB*lJ:lN?CV_LAB*lN:0;
+  if(lN&&p.dN)M.rawN=winDelta(p.dN,'ldl');
+  if(lJ&&lN&&p.dN){
+    // Calibrazione bayesiana di k: a priori k ~ N(1; 0,5), dati = differenza tra i due esami meno stagione e peso.
+    const r=M.rawN,obs=lN-lJ-(season(p.dN)-season(p.dJ))-M.wE,sJ2=(CV_LAB*lJ)**2,sN2=(CV_LAB*lN)**2+(DIET_ERR*r)**2,so2=sJ2+sN2;
+    const P0=1/TAU_K**2,Pd=r*r/so2,P=P0+Pd;
+    M.k=Math.min(3,Math.max(.2,(P0+r*obs/so2)/P));M.sdK=1/Math.sqrt(P);M.wData=Pd/P;M.cal=Math.abs(r)>=1;
+    // Livello con la dieta base: unisce l'esame di giugno e quello recente al netto dell'effetto stimato della dieta
+    const res=obs-M.k*r;M.ref=lJ+sJ2/(sJ2+sN2)*res;M.sdB=Math.sqrt(1/(1/sJ2+1/sN2));
+  } else M.ref=lJ?lJ:(lN&&p.dN?lN-M.k*M.rawN:null);
   M.refTC=tJ?tJ:(tN&&p.dN?tN-M.k*winDelta(p.dN,'tc'):null);
-  M.f=M.cal?[.7,1.3]:[.5,1.5];
   const today=ymd(new Date());M.today=today;
   M.dNow=winDelta(today,'ldl');M.dNowTC=winDelta(today,'tc');
+  M.adjNow=M.ref!=null?adj(today):0;M.base=M.ref!=null?M.ref+M.adjNow:null;
 }
-const predRange=(ref,d)=>{const a=ref+M.k*d*M.f[0],b=ref+M.k*d*M.f[1];return [Math.min(a,b),Math.max(a,b)]};
+// Intervallo all'80%: incertezza sulla tua risposta (k) e sul livello di base
+const predRange=(ref,d)=>{const sd=Math.sqrt((M.sdK*d)**2+(M.sdB||0)**2),c=ref+M.k*d;return [c-1.28*sd,c+1.28*sd]};
 const dayCost=ds=>M.k*(eff(dayN(ds),'ldl')-eff(M.baseDays[wdOf(pd(ds))],'ldl'))/7;
 const sfaEff=()=>M.k*MG*C.ldl.sfa*900/M.E0; // mg/dL per g SFA al giorno
 
@@ -398,10 +455,10 @@ function renderRes(){
   const r=$('#res'),p=S.profile,thr=num(p.thr)||115;
   if(M.ref==null){
     r.innerHTML=`<h3>Variazione stimata del tuo LDL</h3><div class="big ${M.dNow>0.5?'over':''}">${sg(M.dNow,1)}<small> mg/dL</small></div>
-    <p>rispetto alla tua dieta base, per come hai mangiato nelle ultime 4 settimane (persona media, intervallo ${sg(M.dNow*.5,0)} / ${sg(M.dNow*1.5,0)}).</p>
+    <p>rispetto alla tua dieta base, per come hai mangiato nelle ultime settimane (persona media, intervallo ${sg(M.dNow*(1-1.28*TAU_K),0)} / ${sg(M.dNow*(1+1.28*TAU_K),0)}).</p>
     <p class="note">Inserisci i valori degli esami in <a href="#profilo">Profilo ed esami</a> per vedere il tuo LDL stimato e il margine per gli sgarri.</p>`;return}
-  const [lo,hi]=predRange(M.ref,M.dNow),c=M.ref+M.k*M.dNow;
-  const vals=[lo,hi,thr,M.ref,num(p.ldlN)||c].filter(Number.isFinite),mn=Math.floor((Math.min(...vals)-15)/10)*10,mx=Math.ceil((Math.max(...vals)+15)/10)*10;
+  const [lo,hi]=predRange(M.base,M.dNow),c=M.base+M.k*M.dNow;
+  const vals=[lo,hi,thr,M.base,num(p.ldlN)||c].filter(Number.isFinite),mn=Math.floor((Math.min(...vals)-15)/10)*10,mx=Math.ceil((Math.max(...vals)+15)/10)*10;
   const x=v=>((v-mn)/(mx-mn)*100).toFixed(2)+'%';
   const lN=num(p.ldlN);
   r.innerHTML=`<h3>LDL stimato oggi</h3>
@@ -410,10 +467,10 @@ function renderRes(){
    <div class="rail"></div><div class="rng" style="left:${x(lo)};width:calc(${x(hi)} - ${x(lo)})"></div>
    <div class="mk" style="left:${x(c)}"></div><div class="lb up" style="left:${x(c)}"><b>stima ${fmt(c)}</b></div>
    <div class="mk th" style="left:${x(thr)}"></div><div class="lb dn over" style="left:${x(thr)}">soglia ${fmt(thr)}</div>
-   ${Math.abs((M.ref-thr)/(mx-mn))>.2?`<div class="lb dn mut" style="left:${x(M.ref)}">dieta base ${fmt(M.ref)}</div>`:''}
+   ${Math.abs((M.base-thr)/(mx-mn))>.2?`<div class="lb dn mut" style="left:${x(M.base)}">dieta base ${fmt(M.base)}</div>`:''}
   </div>
-  <p class="small mut">Basata sulle ultime 4 settimane. ${M.cal?`Calibrata sui tuoi esami: rispondi ${fmt(M.k,1)} volte la media.`:'Risposta media (k = 1): aggiungi l\'esame recente e il periodo sgarri per calibrarla.'} ${lN?`Ultimo esame: ${fmt(lN)} mg/dL.`:''}${M.refTC!=null?` Colesterolo totale stimato: ${fmt(M.refTC+M.k*M.dNowTC)} mg/dL.`:''}</p>
-  ${c>thr?`<p class="note">Se da oggi segui la dieta base, la stima torna verso ${fmt(M.ref)} mg/dL in circa 4 settimane.</p>`:''}`;
+  <p class="small mut">Basata sulle ultime settimane, le più recenti pesano di più. ${M.cal?`Calibrata sui tuoi esami: rispondi circa ${fmt(M.k,1)} volte la media.`:'Risposta media (k = 1): aggiungi l\'esame recente e il periodo sgarri per calibrarla.'} ${lN?`Ultimo esame: ${fmt(lN)} mg/dL.`:''}${M.refTC!=null?` Colesterolo totale stimato: ${fmt(M.refTC+M.k*M.dNowTC+(M.adjNow||0))} mg/dL.`:''}</p>
+  ${c>thr?`<p class="note">Se da oggi segui la dieta base, la stima torna verso ${fmt(M.base)} mg/dL in 2–3 settimane.</p>`:''}`;
 }
 function weekDays(){return [...Array(7)].map((_,i)=>ymd(addD(wk,i)))}
 function renderBud(){
@@ -422,8 +479,8 @@ function renderBud(){
   const wn=avgN(days.map(dayN)),lim=.07*M.E0/9,sfaW=wn.sfa;
   let h=`<h3>Margine sgarri, settimana del ${dLab(wk)}</h3>`;
   if(M.ref!=null){
-    const allow=thr-mg-M.ref,pct=allow>0?Math.min(100,Math.max(0,used/allow*100)):100;
-    if(allow<=0)h+=`<p class="note">La dieta base, con i tuoi esami, è già a ridosso della soglia (${fmt(M.ref)} su ${fmt(thr)}): non c'è margine. Conviene alleggerire la base, per esempio meno formaggi e salumi e più avena e legumi.</p>`;
+    const allow=thr-mg-M.base,pct=allow>0?Math.min(100,Math.max(0,used/allow*100)):100;
+    if(allow<=0)h+=`<p class="note">La dieta base, con i tuoi esami, è già a ridosso della soglia (${fmt(M.base)} su ${fmt(thr)}): non c'è margine. Conviene alleggerire la base, per esempio meno formaggi e salumi e più avena e legumi.</p>`;
     else{const left=allow-used,gS=Math.max(0,left)*7/sfaEff(),tir=Math.max(0,left)/(dayCostOf('tiramisu',120));
       h+=`<div class="big ${used>allow?'over':''}" style="font-size:clamp(34px,5vw,48px)">${fmt(Math.max(0,used),1)}<small> di ${fmt(allow,1)} mg/dL usati</small></div>
       <div class="bar"><i class="${used>allow?'hot':''}" style="width:${pct}%"></i></div>
@@ -472,7 +529,7 @@ function renderWeek(){
     ${editorHTML(dayItems(sel),'day')}
    </div>
    <div><h2>Andamento stimato</h2><div class="fig" id="fig"><svg></svg></div>
-    <p class="small mut">Ogni punto è l'LDL stimato a fine settimana, sulla media delle 4 settimane precedenti. Le settimane future assumono la dieta base. I punti pieni sono i tuoi esami.</p>
+    <p class="small mut">Ogni punto è l'LDL stimato a fine settimana, sulla dieta delle settimane precedenti (le più recenti pesano di più). Le settimane future assumono la dieta base. I punti pieni sono i tuoi esami.</p>
     ${weekTable(days)}</div>
   </div>`;
   drawChart();
@@ -489,7 +546,7 @@ function weekTable(days){
 }
 function drawChart(){
   const box=$('#fig');if(!box)return;const s=box.querySelector('svg');
-  const pts=[];for(let i=-8;i<=4;i++){const end=addD(wk,i*7+6),ds=ymd(end);pts.push({d:end,v:(M.ref!=null?M.ref:0)+M.k*winDelta(ds,'ldl'),fut:ds>M.today})}
+  const pts=[];for(let i=-8;i<=4;i++){const end=addD(wk,i*7+6),ds=ymd(end);pts.push({d:end,v:(M.ref!=null?M.ref+adj(ds):0)+M.k*winDelta(ds,'ldl'),fut:ds>M.today})}
   const p=S.profile,labs=[[p.dJ,num(p.ldlJ)],[p.dN,num(p.ldlN)]].filter(a=>a[0]&&a[1]&&M.ref!=null).map(a=>({d:pd(a[0]),v:a[1]}));
   const thr=num(p.thr)||115;
   const draw=()=>{const W=s.clientWidth,H=s.clientHeight;if(!W)return;const L=44,R=12,T=14,B=30;
@@ -559,11 +616,11 @@ function renderProfile(){
   <p class="small mut" style="margin-top:8px">${M.tdee?`Fabbisogno stimato: ${fmt(tdeeBase())} kcal nei giorni di riposo, ${fmt(tdeeBase()+gymKcal())} nei giorni di palestra (circa ${fmt(gymKcal())} kcal ad allenamento), in media ${fmt(M.tdee)} kcal al giorno. Metabolismo basale con Mifflin-St Jeor, allenamento con i valori MET del Compendium of Physical Activities${bmi?` · IMC ${fmt(bmi,1)}`:''}.`:'Inserisci sesso, età, peso e altezza per il fabbisogno calorico.'}</p>
   <p class="small mut">La palestra conta nel bilancio calorico, non nella formula dell'LDL: l'allenamento regolare abbassa l'LDL di pochi mg/dL e agisce soprattutto su HDL e trigliceridi. Se ti allenavi già a giugno, il suo effetto è già compreso nell'esame di riferimento. Per chi è in sovrappeso, ogni kg perso abbassa l'LDL di circa 0,8 mg/dL in media.</p>
   <h3 style="margin-top:20px">Esami (mg/dL)</h3><div class="grid">
-   ${f('dJ','Data esame di giugno','date')}${f('ldlJ','LDL a giugno','text','es. 105')}${f('tcJ','Colesterolo totale a giugno','text','es. 185')}
+   ${f('dJ','Data esame di giugno','date')}${f('ldlJ','LDL a giugno','text','es. 105')}${f('tcJ','Colesterolo totale a giugno','text','es. 185')}${f('wJ','Peso a giugno (kg)','text','es. 78')}
    ${f('dN','Data esame recente','date')}${f('ldlN','LDL recente','text','es. 128')}${f('tcN','Colesterolo totale recente','text','es. 212')}</div>
   <p class="small mut" style="margin-top:8px">Si assume che a giugno seguissi la dieta base. Se il referto dà solo il totale, chiedi al laboratorio l'LDL (spesso calcolato con Friedewald: LDL = totale − HDL − trigliceridi/5).</p>
   <h3 style="margin-top:20px">Periodo sgarri passato (per la calibrazione)</h3><div class="grid">${f('pFrom','Dal','date')}${f('pTo','Al','date')}</div>
-  <p class="small">${S.period?'Settimana tipo del periodo: presente.':'Manca la settimana tipo del periodo: creala in <a href="#base" data-goper="1">Dieta base → Periodo sgarri passato</a>.'} ${M.cal?`<b>Calibrazione attiva:</b> la tua risposta è ${fmt(M.k,2)} volte quella media.`:num(p.ldlJ)&&num(p.ldlN)?'Calibrazione non attiva: servono date e settimana del periodo che spieghino almeno 3 mg/dL di differenza.':''}</p>
+  <p class="small">${S.period?'Settimana tipo del periodo: presente.':'Manca la settimana tipo del periodo: creala in <a href="#base" data-goper="1">Dieta base → Periodo sgarri passato</a>.'} ${M.cal?`<b>Calibrazione attiva:</b> la tua risposta è circa ${fmt(M.k,2)} volte quella media (incertezza ±${fmt(M.sdK,2)}). I tuoi esami pesano per il ${fmt(M.wData*100)}% su questa stima, il resto viene dalla media degli studi: due esami da soli variano di circa ±8% per conto loro.${M.dw?` Correzione per il peso (${sg(M.dw,1)} kg): ${sg(M.wE,1)} mg/dL.`:''}`:num(p.ldlJ)&&num(p.ldlN)?'Calibrazione non attiva: servono la data dell\'esame recente e la settimana tipo del periodo sgarri.':''}</p>
   <h3 style="margin-top:20px">Obiettivo</h3><div class="grid">${f('thr','Soglia LDL (mg/dL)')}${f('margin','Margine di sicurezza (mg/dL)')}</div>
   <p class="small mut" style="margin-top:8px">115 mg/dL è il limite per chi ha rischio cardiovascolare basso (ESC/EAS 2019); con rischio più alto il medico può indicarti 100, 70 o meno. Il margine di sicurezza tiene conto della variabilità degli esami.</p>
   <h3 style="margin-top:20px">Backup dei dati</h3><p class="small mut">I dati restano solo su questo dispositivo. Scarica un backup ogni tanto, e usalo per spostarli su un altro telefono o computer.</p>
