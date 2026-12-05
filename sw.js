@@ -1,5 +1,5 @@
 // Service worker: l'app funziona anche offline. Cambia VERSION a ogni rilascio.
-const VERSION = 'v1';
+const VERSION = 'v2';
 const CACHE = 'colesterolo-' + VERSION;
 const CORE = ['./', 'index.html', 'manifest.webmanifest', 'icons/icon.svg', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png'];
 
