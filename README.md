@@ -7,6 +7,7 @@ App web installabile (PWA) per registrare la dieta settimanale, segnare gli sgar
 - **Profilo ed esami**: dati fisici, esami di riferimento e calibrazione sulla tua risposta personale.
 - **Margine sgarri**: quanto puoi ancora "spendere" in una settimana senza superare la soglia.
 - **Import della dieta della nutrizionista**: carichi il PDF (giorno per giorno, con le alternative affiancate) e diventa la dieta base. Le alternative (frutta, verdura, pasta o farro…) diventano gruppi "uno a scelta", calcolati come media o sull'opzione che scegli. Si può anche incollare il testo.
+- **Prodotti confezionati**: cerca per nome e marca o per codice a barre (fotocamera dove supportata) su [Open Food Facts](https://world.openfoodfacts.org/), oppure inserisci i valori dall'etichetta; poi scegli la porzione come frazione della confezione (1/4, 1/3, metà…) o in grammi.
 - Circa 150 alimenti da tabelle CREA e USDA FoodData Central, più gli alimenti che aggiungi dall'etichetta.
 - Equazioni da meta-analisi (Mensink/OMS 2016, Mensink 2003, Vincent 2019, Weggemans 2001, Brown 1999), con zuccheri liberi (Te Morenga 2014), cafestolo del caffè (Urgert 1997), steroli vegetali (Ras 2014), matrice di formaggi e cioccolato, risposta nel tempo (Hodson 2002), stagione (Ockene 2004), peso (Dattilo 1992) e calibrazione bayesiana sui tuoi esami: le fonti sono nella scheda *Metodo e fonti*.
 
